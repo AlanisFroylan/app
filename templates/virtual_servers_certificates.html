@@ -1,0 +1,33 @@
+{% extends "bootstrap/base.html" %}
+{% block content %}
+    <h1>Virtual Servers Certificates</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Ltm</th>
+                    <th>Virtual Server</th>
+                    <th>Expiration Date</th>
+                    <th>Common name</th>
+                    <th>Alt names</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+        {% for vip in vips %}
+                <tbody>
+                <tr>
+                    <td>{{ vip.ltm_fqdn }}</td>
+                    <td>{{ vip.vip_name }}</td>
+                    <td>{{ vip.not_after }}</td>
+                    <td>{{ vip.common_name }}</td>
+                    <td>{{ vip.alt_name }}</td>
+                    <td>{% if vip.not_after < datetime.utcnow() %}
+                        <span class="label label-danger">Expired</span>
+                        {% else %}
+                        <span class="label label-success">Valid</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                </tbody>
+        {% endfor %}
+        </table>
+{% endblock %}
